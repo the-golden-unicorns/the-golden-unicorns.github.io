@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "GR99B3BT2G.com.tgu.unicorn",
+        "paths": [
+          "/app/open",
+          "/app/open/*"
+        ]
+      }
+    ]
+  }
+}
