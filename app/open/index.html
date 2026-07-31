@@ -3,12 +3,98 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=../">
   <title>Opening The Golden Unicorns</title>
   <meta name="robots" content="noindex">
-  <link rel="canonical" href="https://www.thegoldenunicorns.com/app/">
+  <meta name="theme-color" content="#060605">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <style>
+    .open-card {
+      width: min(100%, 32rem);
+      margin: 0 auto;
+      padding: clamp(2.1rem, 7vw, 4rem);
+      border: 1px solid rgba(212,168,67,0.18);
+      background: rgba(9, 8, 6, 0.72);
+      text-align: center;
+    }
+    .open-logo {
+      display: inline-block;
+      width: 5.4rem;
+      height: 5.4rem;
+      margin-bottom: 1.65rem;
+    }
+    .open-note {
+      max-width: 24rem;
+      margin: 1.1rem auto 0;
+      color: rgba(217,185,106,0.68);
+      font-family: "Jost", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      line-height: 1.7;
+    }
+    .open-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      align-items: center;
+      margin-top: 2.15rem;
+    }
+    .open-subtle {
+      color: rgba(217,185,106,0.54);
+      font-family: "Jost", sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+  </style>
 </head>
 <body>
-  <p><a href="../">Open The Golden Unicorns app page</a></p>
+<div class="ambient" aria-hidden="true"></div>
+<canvas id="motes" aria-hidden="true"></canvas>
+<div class="site-shell">
+  <main class="page">
+    <section class="section compact">
+      <div class="open-card reveal">
+        <img class="open-logo" src="../../assets/images/unicorn-filled.png" alt="The Golden Unicorns">
+        <div class="eyebrow">The Fellowship</div>
+        <h1 class="page-title">Opening the app</h1>
+        <p class="open-note">
+          If the app does not open automatically, use the button below.
+          Once inside, go to your profile and open Notifications.
+        </p>
+        <div class="open-actions">
+          <a class="button" id="open-app-button" href="com.tgu.unicorn://settings/notifications">Open the app</a>
+          <a class="open-subtle" href="../">Download or update the app</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="../../assets/js/site.js"></script>
+<script>
+  (function () {
+    var fallbackUrl = '../';
+    var iosUrl = 'com.tgu.unicorn://settings/notifications';
+    var androidIntent = 'intent://settings/notifications#Intent;scheme=com.tgu.unicorn;package=com.tgu.unicorns;S.browser_fallback_url=' +
+      encodeURIComponent(new URL(fallbackUrl, window.location.href).href) + ';end';
+    var ua = navigator.userAgent || '';
+    var isAndroid = /Android/i.test(ua);
+    var isIOS = /iPhone|iPad|iPod/i.test(ua);
+    var target = isAndroid ? androidIntent : iosUrl;
+    var button = document.getElementById('open-app-button');
+
+    if (button) button.href = target;
+    if (isAndroid || isIOS) {
+      window.setTimeout(function () {
+        window.location.href = target;
+      }, 320);
+    }
+  }());
+</script>
 </body>
 </html>
