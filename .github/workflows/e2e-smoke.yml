@@ -20,7 +20,8 @@ on:
 jobs:
   e2e:
     name: Smoke test the live website
-    runs-on: ubuntu-latest
+    # Keep the browser dependency installer on a supported, stable runner.
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     # For the post-deploy trigger, only run if the deploy actually succeeded.
     if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
